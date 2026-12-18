@@ -35,13 +35,13 @@ const Paper: React.FC = () => {
   return (
     <div className="flex flex-row flex-nowrap items-start justify-center min-h-screen bg-[image:var(--background-gradient)] py-[5rem] px-0">
       <div className="py-[50px] px-0 w-[70px] flex flex-col items-center justify-center gap-[10px]">
-        <button className={actionBtn} onClick={() => print()}>
+        <button className={actionBtn} onClick={() => print()} aria-label="Imprimir currículo">
           <Print width={36} height={36} />
         </button>
-        <button className={actionBtn} onClick={() => link()}>
+        <button className={actionBtn} onClick={() => link()} aria-label="Ver código no GitHub">
           <Github width={30} height={30} />
         </button>
-        <button className={actionBtn} onClick={() => setPreferredTheme()}>
+        <button className={actionBtn} onClick={() => setPreferredTheme()} aria-label="Alternar tema">
           {isDarkMode ? <DarkMode width={30} height={30} /> : <LightMode width={30} height={30} />}
         </button>
       </div>
