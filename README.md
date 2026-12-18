@@ -1,5 +1,7 @@
 # Resume
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/8a199d33-0c88-430c-8ece-6ab5ab11ee07/deploy-status)](https://app.netlify.com/projects/rodrigo-resume/deploys)
+
 Uma pagina web com meu currículo em formato de site.
 
 Um bom currículo não é aquele que tem mais informações, mas sim aquele que tem as informações certas.
