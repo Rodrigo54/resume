@@ -1,6 +1,7 @@
 # Resume
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/8a199d33-0c88-430c-8ece-6ab5ab11ee07/deploy-status)](https://app.netlify.com/projects/rodrigo-resume/deploys)
+[![CI](https://github.com/Rodrigo54/resume/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rodrigo54/resume/actions/workflows/ci.yml?query=branch%3Amain)
 
 Uma pagina web com meu currículo em formato de site.
 
