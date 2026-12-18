@@ -1,4 +1,4 @@
-import { courses } from "database.json";
+import { courses } from "../database.json";
 import React from "react";
 import Title from "@components/title";
 

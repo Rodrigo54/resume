@@ -1,4 +1,4 @@
-import { skills } from "database.json";
+import { skills } from "../database.json";
 import { capitalize } from "lodash";
 import Title from '@components/title';
 

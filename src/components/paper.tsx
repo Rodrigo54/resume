@@ -6,10 +6,10 @@ import Languages from '@components/langs';
 import Links from '@components/links';
 import ProfessionalExperience from '@components/professional-experience';
 import Skills from '@components/skills';
-import { Github } from '@styled-icons/boxicons-logos/Github';
-import { Print } from '@styled-icons/fluentui-system-regular/Print';
-import { DarkMode } from '@styled-icons/material-outlined/DarkMode';
-import { LightMode } from '@styled-icons/material-outlined/LightMode';
+import Github from '~icons/bxl/github';
+import Print from '~icons/fluent/print-48-regular';
+import DarkMode from '~icons/ic/outline-dark-mode';
+import LightMode from '~icons/ic/outline-light-mode';
 import { useThemeCss } from '@utils/theme';
 
 const Paper: React.FC = () => {
@@ -36,13 +36,13 @@ const Paper: React.FC = () => {
     <div className="flex flex-row flex-nowrap items-start justify-center min-h-screen bg-[image:var(--background-gradient)] py-[5rem] px-0">
       <div className="py-[50px] px-0 w-[70px] flex flex-col items-center justify-center gap-[10px]">
         <button className={actionBtn} onClick={() => print()}>
-          <Print size={36} />
+          <Print width={36} height={36} />
         </button>
         <button className={actionBtn} onClick={() => link()}>
-          <Github size={30} />
+          <Github width={30} height={30} />
         </button>
         <button className={actionBtn} onClick={() => setPreferredTheme()}>
-          {isDarkMode ? <DarkMode size={30}/> : <LightMode size={30}/>}
+          {isDarkMode ? <DarkMode width={30} height={30} /> : <LightMode width={30} height={30} />}
         </button>
       </div>
       <main className="p-[40px] m-0 w-[85vw] max-w-[900px] bg-[var(--paper-background)] shadow-[var(--paper-shadow)] grid grid-cols-[1fr_0.5fr] gap-[26px]">
