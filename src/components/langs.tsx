@@ -1,4 +1,4 @@
-import { languages } from "database.json";
+import { languages } from "../database.json";
 import Title from "@components/title";
 
 const Languages: React.FC = () => {

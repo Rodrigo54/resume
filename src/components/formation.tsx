@@ -3,7 +3,7 @@ import Blockquote from '@components/blockquote';
 import { CalendarDays as Calendar } from '@styled-icons/fa-regular/CalendarDays';
 import { BuildingColumns as University } from '@styled-icons/fa-solid/BuildingColumns';
 import { UserGraduate } from '@styled-icons/fa-solid/UserGraduate';
-import { formation } from 'database.json';
+import { formation } from '../database.json';
 import DateFormat from '@components/date-format';
 import React from 'react';
 

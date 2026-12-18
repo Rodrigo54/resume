@@ -1,4 +1,4 @@
-import { address, email, phone } from 'database.json';
+import { address, email, phone } from '../database.json';
 
 const Contact: React.FC = () => {
   return (

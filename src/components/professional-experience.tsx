@@ -2,7 +2,7 @@ import React from "react";
 import { CalendarDays as Calendar } from '@styled-icons/fa-regular/CalendarDays';
 import { HomeWork } from "@styled-icons/material-rounded/HomeWork";
 import { Work } from "@styled-icons/material/Work";
-import { jobs } from "database.json";
+import { jobs } from "../database.json";
 import Title from "@components/title";
 import Blockquote from "@components/blockquote";
 import { formatDistance, parse } from 'date-fns';
