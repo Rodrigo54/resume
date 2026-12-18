@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import Icons from 'unplugin-icons/vite';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { fileURLToPath } from 'url';
@@ -12,6 +13,8 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    // Mesmo estilo base que o styled-icons aplicava, para os ícones não mudarem de alinhamento
+    Icons({ compiler: 'jsx', jsx: 'react', defaultStyle: 'display:inline-block;vertical-align:middle;overflow:hidden' }),
     {
       name: 'serve-database-json',
       configureServer(server) {
