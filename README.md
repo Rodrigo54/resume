@@ -35,20 +35,28 @@ Um bom currículo não é aquele que tem mais informações, mas sim aquele que 
 
 O CI (GitHub Actions) roda os testes e publica no Netlify: a `main` em <https://resume.rodrigoalves.dev> e a `develop` em <https://develop--rodrigo-resume.netlify.app>.
 
-## S.T.A.R.T
+## S.T.A.R. nas descrições
 
-A técnica S.T.A.R.T. é uma abordagem para a elaboração de descrições detalhadas de experiências ou projetos específicos em um contexto profissional. Essa técnica é frequentemente utilizada em entrevistas de emprego, avaliações de desempenho ou em situações em que é necessário fornecer exemplos concretos de realizações passadas.
+As descrições das experiências em `src/database.json` seguem o S.T.A.R. (Situation, Task, Action, Results), em
+até 4 linhas na página impressa. Cada elemento é marcado no próprio texto com uma tag; a página remove as tags e
+mostra o texto corrido:
 
-A estrutura S.T.A.R.T. é composta pelos seguintes elementos:
+```json
+"description": "<results>Reduzi os incidentes do marketplace</results>, <action>otimizando suas integrações em Next.js</action>. <task>Cuidava da manutenção</task> <situation>do e-commerce</situation>."
+```
 
-1. (S)ituation (Situação): Nesta parte, você contextualiza o projeto ou experiência em que esteve envolvido. Forneça informações relevantes, como o número de desenvolvedores envolvidos, o porte do projeto e a indústria em que o projeto estava inserido.
+1. `<results>` (Resultados): o impacto concreto do trabalho, com números sempre que possível. Vem **primeiro**:
+   é o que o recrutador procura na leitura rápida (como na fórmula XYZ: "conquistei X, medido por Y, fazendo Z").
 
-2. (T)ask (Tarefa): Descreva os desafios específicos que você enfrentou durante o projeto. Identifique claramente quais tarefas foram atribuídas a você ou à equipe.
+2. `<situation>` (Situação): o contexto, como o produto, a empresa ou o problema.
 
-3. (A)ction (Ação): Explique as ações que você tomou para solucionar os desafios mencionados na etapa anterior. Detalhe as estratégias, métodos e tecnologias utilizadas para resolver os problemas.
+3. `<task>` (Tarefa): a sua responsabilidade naquela situação.
 
-4. (R)esults (Resultados): Forneça informações sobre os resultados da sua ação. Use dados quantitativos sempre que possível para mostrar o impacto concreto das suas ações no projeto ou na empresa.
+4. `<action>` (Ação): o que você fez, com as tecnologias usadas.
 
-5. (T)ake away (Lições aprendidas): Finalize descrevendo o principal aprendizado que você obteve com essa experiência. Isso demonstra a capacidade de reflexão sobre as próprias ações e o desenvolvimento contínuo de habilidades.
+O texto entre as tags é livre para costurar as frases com naturalidade. O teste `src/database.test.ts` exige as
+4 tags em toda experiência, cada uma uma vez, sem aninhar e com `<results>` primeiro.
 
-Ao seguir a estrutura S.T.A.R.T., você pode comunicar de forma clara e concisa suas realizações e contribuições profissionais, permitindo que os entrevistadores ou avaliadores entendam melhor seu desempenho e potencial. É uma técnica eficaz para fornecer exemplos concretos e relevantes do seu trabalho anterior.
+O *Take away* (lições aprendidas) do S.T.A.R.T. fica fora do currículo: ele ocupa espaço sem mostrar impacto para
+quem lê, mas continua valendo para responder às perguntas de entrevista ("o que você aprendeu com isso?"), que é
+onde o método STAR nasceu.

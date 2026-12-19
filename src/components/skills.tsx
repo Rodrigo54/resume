@@ -4,20 +4,22 @@ import Title from '@components/title';
 
 const Skills: React.FC = () => {
   return (
-    <section className="[font-family:var(--font-body)]">
+    <section className="[font-family:var(--font-body)] flex flex-col">
       <Title>Habilidades</Title>
-      {Object.entries(skills).map(([item, list]) => {
-        return (
-          <p key={item} className="leading-[1.3] my-[0.3rem] mx-auto text-base">
-            <span className="[font-family:var(--font-title)] font-extrabold mr-[8px]">
-              {capitalize(item)}:
-            </span>
-            <span className="[font-family:var(--font-body)] font-medium">
-              {list.join(", ")}
-            </span>
-          </p>
-        );
-      })}
+      <div className="flex flex-col gap-item">
+        {Object.entries(skills).map(([item, list]) => {
+          return (
+            <p key={item} className="leading-body text-base">
+              <span className="[font-family:var(--font-title)] font-bold mr-item">
+                {capitalize(item)}:
+              </span>
+              <span className="[font-family:var(--font-body)] font-normal">
+                {list.join(", ")}
+              </span>
+            </p>
+          );
+        })}
+      </div>
     </section>
   );
 };

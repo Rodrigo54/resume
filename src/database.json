@@ -1,13 +1,8 @@
 {
   "fullName": "Rodrigo Alves Mesquita",
-  "resume": "Detenho as principais características: liderança, motivação, determinação, criatividade, fácil comunicação e interação no ambiente profissional.",
+  "resume": "Detenho as principais características: liderança, motivação, determinação, criatividade, fácil comunicação e interação.",
   "address": {
-    "street": "Rua Projetada",
-    "streetNumber": "340",
-    "neighborhood": "Cohama",
-    "complement": "Condomínio Ilha de Aruba",
     "city": "São Luís",
-    "zipCode": "65073-383",
     "state": "MA",
     "country": "Brasil"
   },
@@ -60,7 +55,7 @@
         "init": "2014-07-01",
         "end": "2017-07-01"
       },
-      "description": "O escritório escola é uma proposta de ensino complementar disponibilizada aos alunos e direcionada para o exercício prático da profissão nos dias atuais. Esta metodologia foi adotada porque tem como base o resgate dos \"conteúdos vivos\", que realmente estão de acordo com a realidade do aluno e a necessidade do mercado, carente por profissionais devidamente qualificados e atualizados com as perspectivas, cada vez mais arrojadas e urgentes, dos processos de tomada de decisão. Inicialmente o escritório escola trabalha com as rotinas dos escritórios de serviços com atividades mais especializadas, como: assessorias, planejamento, desenvolvimento, análise e demais atividades a fins."
+      "description": "<results>O sistema que criei para a faculdade emitiu os certificados de horas complementares de todas as Semanas da Computação e de Engenharia</results>, <situation>barrando inscrições simultâneas</situation>. <task>Referência técnica</task>, <action>fiz do zero a API em CodeIgniter e o front em AngularJS</action>."
     },
     {
       "position": "Auxiliar de CPD",
@@ -69,7 +64,7 @@
         "init": "2013-05-01",
         "end": "2014-06-01"
       },
-      "description": "Suporte técnico aos usuários do sistema, Administração da Rede de informática interna, Instalação e manutenção de computadores e servidores, Atualizações de Programas, Manuseio de Impressoras, Gerenciamento de Sistemas de informação (Visual Stores e Suporteware)."
+      "description": "<results>Reduzi ao mínimo o tempo de PDV parado e fui convidado a liderar o CPD de uma nova loja, mas recusei para focar na faculdade</results>. <situation>Num grande atacarejo</situation>, <task>cuidava do suporte</task> <action>e do hardware dos PDVs, rede, servidores, impressoras e balanças</action>."
     },
     {
       "position": "Dev Full-Stack JS",
@@ -78,7 +73,7 @@
         "init": "2017-09-01",
         "end": "2018-08-01"
       },
-      "description": "Desenvolvimento de um software voltado para o mercado de hotelaria e motelaria, numa equipe pequena utilizando tecnologias como Angular, Typescript, Rxjs, GraphQL, Firebase."
+      "description": "<results>Ajudei a tirar do papel o primeiro produto da Cevitech, um software para hotéis e motéis</results>. <situation>No início da startup, numa equipe pequena</situation>, <task>atuei como full-stack</task>: <action>Angular, TypeScript e RxJS no frontend; Node.js, GraphQL e Firebase no backend</action>."
     },
     {
       "position": "Dev Full-Stack JS e Mobile",
@@ -87,7 +82,7 @@
         "init": "2018-11-01",
         "end": "2020-01-01"
       },
-      "description": "Desenvolvimento de aplicações Mobile (Android e iOS) com Ionic e desenvolvimento de backend de integração com um software ERP de emissão de notas fiscais utilizando tecnologias como Nodejs, Express, MSSQL."
+      "description": "<results>Restaurantes passaram a fazer pedidos e emitir nota fiscal pelo celular</results>. <situation>Como o ERP não tinha acesso mobile</situation>, <task>criei do zero</task> <action>uma API em Node.js, rodando como serviço Windows sobre o banco do ERP, e o app de comandas em Ionic</action>."
     },
     {
       "position": "Dev Full-Stack JS e Mobile",
@@ -96,7 +91,7 @@
         "init": "2020-03-01",
         "end": "2021-06-01"
       },
-      "description": "Atuei no desenvolvimento de soluções financeiras para micro e pequenas empresas, construindo um serviço completo de gestão financeira em plataforma web e mobile. Utilizamos Angular, React Native, NestJS e Django. O sucesso do projeto conquistou investimentos do Google e Santander. No processo adquiri experiência em startups, com foco em trabalho em equipe e agilidade."
+      "description": "<results>A plataforma que ajudei a construir conquistou investimento do Google e do Santander</results>: <situation>uma gestão financeira para pequenas empresas</situation>. <task>Contratado por dominar NestJS</task>, <action>atuei no Angular, na API e no app React Native, e ensinei NestJS ao time</action>."
     },
     {
       "position": "Dev Full-Stack JS",
@@ -105,7 +100,7 @@
         "init": "2021-07-01",
         "end": "2021-11-01"
       },
-      "description": "No shopcoopera.com.br fui responsável por melhorias e manutenção, focando na otimização das integrações do sistema com parceiros do marketplace. Utilizamos o Next.js no e-commerce, resultando em maior segurança nas transações e melhor integração entre parceiros."
+      "description": "<results>Reduzi os incidentes do marketplace shopcoopera.com.br</results>, <action>otimizando suas integrações em Next.js e alinhando de perto o suporte com as empresas parceiras</action>. <task>Cuidava das melhorias e da manutenção</task> <situation>do e-commerce do Sicoob</situation>."
     },
     {
       "position": "Desenvolvedor Frontend",
@@ -113,7 +108,7 @@
       "duration": {
         "init": "2021-11-15"
       },
-      "description": "Atuei em um desafio de integração entre diferentes soluções Logísticas. Desenvolvemos um software de BI abrangente usando Angular e dotnet, o que resultou em maior eficiência e satisfação dos clientes. Essa experiência me permitiu aprimorar minhas habilidades com Angular."
+      "description": "<results>O BI que ajudo a construir saiu de um WMS para toda a logística da Senior e foi pioneiro em LLMs na empresa</results>. <situation>No AI Logistics, que transforma dados em dashboards</situation>, <task>atuo no frontend</task>: <action>Angular 22 com Signals e apps Capacitor para coletores</action>."
     }
   ],
   "formation": [
@@ -129,7 +124,7 @@
     },
     {
       "name": "Técnico em Agropecuária",
-      "locale": "Instituto Federal de Ciências e Tecnologia do Maranhão (IFMA)",
+      "locale": "Instituto Federal do Maranhão (IFMA)",
       "level": "Ensino Médio",
       "duration": {
         "init": "2009-01-01",
