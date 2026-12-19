@@ -6,6 +6,10 @@ import { openResumePage, PDF_OPTIONS, PRINT_PAGE_OPTIONS, type PageOptions } fro
 const EXPECTED_PAGE_COUNT = 1;
 // Uma linha de texto ocupa ~22px; folga maior que ~2 linhas já aparece como lacuna no fim da coluna
 const MAX_COLUMN_SLACK_PX = 40;
+// Na A4 as colunas terminam na margem; a tolerância é só o arredondamento de px
+const MARGIN_TOLERANCE_PX = 1;
+// Sobra repartida entre as seções: acima disso, o espaço a mais aparece, e o certo é reequilibrar fonte e colunas
+const MAX_EXTRA_SECTION_GAP_PX = 10;
 // Folha A4 a 96 dpi: na mídia print o layout usa a largura da folha, então o viewport precisa ter esse tamanho
 const A4_PAGE_OPTIONS = { width: 794, height: 1123, deviceScaleFactor: 1 };
 // Área que o iOS deixa para a página na A4, em px do WebKit (1px = 0,8pt), medida no PDF de um iPhone com iOS 27
@@ -78,6 +82,22 @@ async function measureColumnSlacks(
   }
 }
 
+async function measureExtraSectionGaps(): Promise<number[]> {
+  const resumePage = await openResumePage(inject('resumeUrl'), A4_PAGE_OPTIONS);
+  try {
+    await resumePage.page.emulateMedia({ media: 'print' });
+    return await resumePage.page.evaluate(() =>
+      [...document.querySelectorAll('article, aside')].flatMap((column) => {
+        const sectionGap = parseFloat(getComputedStyle(column).rowGap);
+        const sections = [...column.children].map((section) => section.getBoundingClientRect());
+        return sections.slice(1).map(({ top }, index) => top - sections[index].bottom - sectionGap);
+      }),
+    );
+  } finally {
+    await resumePage.close();
+  }
+}
+
 function expectFilledColumns(slacks: number[]): void {
   for (const slack of slacks) {
     expect(slack, `folgas das colunas: ${slacks.join('px, ')}px`).toBeLessThanOrEqual(MAX_COLUMN_SLACK_PX);
@@ -89,8 +109,16 @@ test('todo o conteúdo do currículo cabe em uma página A4', async () => {
   expect(pageCount, `o PDF saiu com ${pageCount} páginas`).toBe(EXPECTED_PAGE_COUNT);
 });
 
-test('as duas colunas preenchem a página A4, sem lacuna no fim', async () => {
-  expectFilledColumns(await measureColumnSlacks(A4_PAGE_OPTIONS));
+test('as duas colunas terminam exatamente na margem de baixo da página A4', async () => {
+  for (const slack of await measureColumnSlacks(A4_PAGE_OPTIONS)) {
+    expect(Math.abs(slack)).toBeLessThanOrEqual(MARGIN_TOLERANCE_PX);
+  }
+});
+
+test('o espaço acrescentado entre as seções para preencher a página é discreto', async () => {
+  for (const extraGap of await measureExtraSectionGaps()) {
+    expect(extraGap).toBeLessThanOrEqual(MAX_EXTRA_SECTION_GAP_PX);
+  }
 });
 
 test('impresso pelo iPhone, o currículo também cabe em uma página A4', async () => {

@@ -9,7 +9,11 @@ quebra o propósito de ser objetivo. Ficar no limite é o estado desejado, não 
 Os dois lados são verificados em `tests/a4.test.ts` (rode com `bun run test`):
 
 - o PDF gerado precisa ter exatamente 1 página;
-- nenhuma coluna pode terminar com mais de `MAX_COLUMN_SLACK_PX` (40px, cerca de 2 linhas) vazios.
+- as duas colunas terminam exatamente na margem de 10mm de baixo. A sobra é repartida entre as seções (`min-height` do
+  `main` e `content-evenly`/`content-between` em `src/components/paper.tsx`), com no máximo
+  `MAX_EXTRA_SECTION_GAP_PX` (10px) a mais em cada espaço: acima disso, reequilibre como descrito abaixo;
+- no iPhone, que usa margens próprias, nenhuma coluna pode terminar com mais de `MAX_COLUMN_SLACK_PX` (40px, cerca de
+  2 linhas) vazios.
 
 ### Ao mudar conteúdo ou estilo
 
