@@ -7,6 +7,7 @@ describe('Links', () => {
   test('cada link abre em nova aba sem expor a página de origem', () => {
     render(<Links />);
     const anchors = screen.getAllByRole('link');
+    expect(screen.getAllByRole('listitem')).toHaveLength(links.length);
     expect(anchors.map((anchor) => anchor.getAttribute('href'))).toEqual(links);
     for (const anchor of anchors) {
       expect(anchor.getAttribute('target')).toBe('_blank');

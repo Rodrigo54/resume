@@ -20,10 +20,11 @@ describe('Paper', () => {
     expect(print).toHaveBeenCalledOnce();
   });
 
-  test('o botão do GitHub abre o repositório em nova aba', async () => {
-    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+  test('o link do GitHub abre o repositório em nova aba', () => {
     render(<Paper />);
-    await userEvent.click(screen.getByRole('button', { name: 'Ver código no GitHub' }));
-    expect(open).toHaveBeenCalledWith('https://github.com/Rodrigo54/resume', '_blank', 'noopener noreferrer');
+    const link = screen.getByRole('link', { name: 'Ver código no GitHub' });
+    expect(link.getAttribute('href')).toBe('https://github.com/Rodrigo54/resume');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer');
   });
 });

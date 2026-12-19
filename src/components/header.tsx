@@ -6,7 +6,7 @@ const HeaderResume: React.FC = () => {
       <img
         src="https://avatars.githubusercontent.com/u/8932920?v=4"
         alt="Avatar"
-        className="w-[96px] h-[96px] rounded-full"
+        className="w-[96px] h-[96px] shrink-0 rounded-full"
       />
       <div>
         <h1 className="[font-family:var(--font-title)] text-[1.8rem] font-bold leading-tight mb-item text-accent">

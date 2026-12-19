@@ -6,8 +6,6 @@ import { languages } from '../database.json';
 describe('Languages', () => {
   test('lista todos os idiomas', () => {
     render(<Languages />);
-    for (const language of languages) {
-      expect(screen.getByText(language)).toBeTruthy();
-    }
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(languages);
   });
 });
