@@ -7,7 +7,7 @@ import { DISPLAYED_COURSES } from '@utils/resume-limits';
 describe('Courses', () => {
   test('lista só os cursos mais recentes, do ano mais recente para o mais antigo', () => {
     render(<Courses />);
-    const years = screen.getAllByRole('link').map((link) => link.querySelector('time')!.textContent!);
+    const years = screen.getAllByRole('listitem').map((item) => item.querySelector('time')!.textContent!);
     const expectedYears = courses.map((course) => course.year).sort().reverse().slice(0, DISPLAYED_COURSES);
     expect(years).toEqual(expectedYears);
   });

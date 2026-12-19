@@ -11,16 +11,16 @@ const Links: React.FC = () => {
   return (
     <section className="flex flex-col items-start">
       <Title>Links</Title>
-      <div className="flex flex-col items-start gap-tight">
+      <ul role="list" className="flex flex-col items-start gap-tight">
         {links.map((link) => (
-          <p
+          <li
             key={link}
             className="[font-family:var(--font-body)] text-base font-normal leading-tight [overflow-wrap:anywhere]"
           >
             <ExternalLink href={link}>{formatLinkLabel(link)}</ExternalLink>
-          </p>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 };

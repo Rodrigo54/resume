@@ -5,13 +5,13 @@ const Languages: React.FC = () => {
   return (
     <section className="[font-family:var(--font-body)]">
       <Title>Idiomas</Title>
-      <div className="flex flex-col gap-tight">
+      <ul role="list" className="flex flex-col gap-tight">
         {languages.map((lang) => (
-          <p key={lang} className="[font-family:var(--font-body)] text-base font-normal leading-tight">
+          <li key={lang} className="[font-family:var(--font-body)] text-base font-normal leading-tight">
             {lang}
-          </p>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 };
