@@ -2,12 +2,20 @@
 
 /* ─── Theme tokens ─────────────────────────────────────────── */
 @theme {
-  --color-primary: var(--color1);
-  --color-primary-light: var(--color1-light);
-  --color-primary-shade: var(--color1-shade);
-  --color-primary-contrast: var(--color1-contrast);
-  --color-text: var(--text-color);
-  --color-paper: var(--paper-background);
+  /* Paleta inspirada no Word 2007: o claro lembra o esquema azul da janela e o escuro, o preto.
+     Cada cor tem uma só definição: light-dark(claro, escuro) */
+  --color-accent: light-dark(#365f91, #95b3d7);
+  --color-on-accent: light-dark(#fff, #1a1a1a);
+  --color-accent-line: light-dark(#95b3d7, #4f6f94);
+  --color-tag: light-dark(#dbe5f1, #253a55);
+  --color-text: light-dark(#0a0a0a, #e6e6e6);
+  --color-paper: light-dark(#fff, #262626);
+  --color-paper-edge: light-dark(#8ea9cc, #4f4f4f);
+  --color-paper-shadow: light-dark(rgb(31 73 125 / 0.45), rgb(0 0 0 / 0.6));
+  --color-backdrop-start: light-dark(#d6e6f9, #4a4a4a);
+  --color-backdrop-end: light-dark(#9fbfe8, #1a1a1a);
+  --color-scrollbar-track: light-dark(#dce6f2, #2b2b2b);
+  --color-scrollbar-thumb: light-dark(#5b7ba6, #8a8a8a);
 
   /* Escala de espaçamento: grade de 4px em rem, nomeada pelo grau de parentesco entre os elementos
      (proximidade, Gestalt), em qualquer eixo. Quanto mais próximos, menor o token. A escala numérica
@@ -26,23 +34,22 @@
   --leading-tight: 1.25;
 }
 
-/* ─── CSS custom properties (light/dark themes) ────────────── */
+/* Trocar o tema troca também os ícones, sem JS: vale a escolha salva ou, sem ela, a preferência do sistema */
+@custom-variant dark {
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) & {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) & {
+      @slot;
+    }
+  }
+}
+
+/* ─── Tema claro/escuro e fontes ───────────────────────────── */
 :root {
-  --color1: #2196f3;
-  --color1-light: #90caf9;
-  --color1-shade: #1e88e5;
-  --color1-contrast: #fff;
-
-  --color2: #fff;
-  --color2-light: #eee;
-  --color2-shade: #eee;
-  --color2-contrast: #1b1b1b;
-
-  --text-color: #0a0a0a;
-  --paper-background: #fff;
-  --paper-shadow: 2px 2px 5px #a2a2a2;
-  --background-gradient: linear-gradient(0deg, #adcce4 0%, #e6e6e6 100%);
-  --background: #adcce4;
+  color-scheme: light dark;
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
 
   --font-title: 'Roboto Slab', serif;
   --font-body: 'Noto Sans', sans-serif;
@@ -50,43 +57,15 @@
   --font-x-height: 0.536;
 }
 
-body.dark {
-  --color1: rgb(110 169 255);
-  --color1-light: #7ca5b8;
-  --color1-shade: #274c77;
-  --color1-contrast: #ebf5ee;
-
-  --color2: #fff;
-  --color2-light: #eee;
-  --color2-shade: #eee;
-  --color2-contrast: #1b1b1b;
-
-  --text-color: rgb(230, 237, 243);
-  --paper-background: rgb(30 30 30);
-  --paper-shadow:
-    0px 4px 5px 0px hsla(0, 0%, 0%, 0.14),
-    0px 1px 10px 0px hsla(0, 0%, 0%, 0.12),
-    0px 2px 4px -1px hsla(0, 0%, 0%, 0.2);
-  --background-gradient: linear-gradient(to bottom, #203a43, #0f2027);
-  --background: #121212;
-}
-
-body.light {
-  --color1: #2196f3;
-  --color1-light: #90caf9;
-  --color1-shade: #1e88e5;
-  --color1-contrast: #fff;
-
-  --color2: #fff;
-  --color2-light: #eee;
-  --color2-shade: #eee;
-  --color2-contrast: #1b1b1b;
-
-  --text-color: #0a0a0a;
-  --paper-background: #fff;
-  --paper-shadow: 2px 2px 5px #2a2e3f;
-  --background-gradient: linear-gradient(to bottom, #c4e0e5, #90caf9);
-  --background: #adcce4;
+/* A escolha salva chega pela <meta>, mas o color-scheme do CSS vence a <meta>: por isso o mapeamento.
+   Só na tela: a impressão é sempre clara */
+@media screen {
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
 }
 
 /* ─── CSS Reset ─────────────────────────────────────────────── */
@@ -162,47 +141,36 @@ body.light {
   }
 
   #root {
-    color: var(--text-color);
+    color: var(--color-text);
   }
 
-  ::-webkit-scrollbar {
-    width: 10px;
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 
-  ::-webkit-scrollbar-track {
-    box-shadow: inset 0 0 6px rgba(170, 170, 170, 0.3);
-  }
+  /* Navegadores sem scrollbar-color (Safari anterior ao 26.2) */
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
 
-  ::-webkit-scrollbar-thumb {
-    background: rgba(170, 170, 170, 0.8);
-    box-shadow: inset 0 0 6px rgba(170, 170, 170, 0.5);
-    border-radius: 5px;
-  }
+    ::-webkit-scrollbar-track {
+      background: var(--color-scrollbar-track);
+    }
 
-  ::-webkit-scrollbar-thumb:window-inactive {
-    background-color: rgba(170, 170, 170, 0.4);
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-scrollbar-thumb);
+      border-radius: 5px;
+    }
   }
 
   /* ─── Print styles ──────────────────────────────────────── */
 }
 
 @media print {
-  #root {
-    --color1: #2196f3;
-    --color1-light: #90caf9;
-    --color1-shade: #1e88e5;
-    --color1-contrast: #fff;
-
-    --color2: #fff;
-    --color2-light: #eee;
-    --color2-shade: #eee;
-    --color2-contrast: #1b1b1b;
-
-    --text-color: #0a0a0a;
-    --paper-background: #fff;
-    --paper-shadow: 2px 2px 5px #a2a2a2;
-    --background-gradient: linear-gradient(0deg, #adcce4 0%, #e6e6e6 100%);
-    --background: #adcce4;
+  :root {
+    color-scheme: light;
   }
 
   @page {

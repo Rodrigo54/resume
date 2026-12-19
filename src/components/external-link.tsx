@@ -12,7 +12,7 @@ const ExternalLink: React.FC<React.PropsWithChildren<ExternalLinkProps>> = ({ hr
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className="group text-inherit no-underline decoration-dashed underline-offset-2 hover:text-[var(--color1)] hover:underline focus-visible:text-[var(--color1)] focus-visible:underline"
+    className="group text-inherit no-underline decoration-dashed underline-offset-2 hover:text-accent hover:underline focus-visible:text-accent focus-visible:underline"
   >
     {children}
     <OpenInNew

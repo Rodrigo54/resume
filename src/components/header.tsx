@@ -9,7 +9,7 @@ const HeaderResume: React.FC = () => {
         className="w-[96px] h-[96px] rounded-full"
       />
       <div>
-        <h1 className="[font-family:var(--font-title)] text-[1.8rem] font-bold leading-tight mb-item text-[var(--color1)]">
+        <h1 className="[font-family:var(--font-title)] text-[1.8rem] font-bold leading-tight mb-item text-accent">
           {fullName}
         </h1>
         <p className="[font-family:var(--font-body)] text-[0.9rem] leading-body">

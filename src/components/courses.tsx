@@ -24,7 +24,7 @@ const Courses: React.FC = () => {
                 title={course.name}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col text-[var(--text-color)] no-underline hover:text-[var(--color1-light)]"
+                className="flex flex-col text-text no-underline hover:text-accent"
               >
                 <div className="flex flex-col gap-tight">
                   <h3 className="flex flex-row flex-nowrap items-center [font-family:var(--font-title)] leading-tight font-medium text-base">
