@@ -19,10 +19,7 @@ const AcademicFormation: React.FC = () => {
                 <h3 className="flex flex-row flex-nowrap items-center gap-item [font-family:var(--font-title)] leading-tight font-medium text-base">
                   <UserGraduate width={12} height={12} />
                   <span>{work.name}</span>
-                  <span
-                    className="text-[0.9rem] rounded-[5px] text-[var(--color1-shade)] px-item py-tight"
-                    style={{ backgroundColor: 'color-mix(in srgb, var(--color1-light), white 60%)' }}
-                  >
+                  <span className="text-[0.9rem] rounded-[5px] text-accent bg-tag px-item py-tight">
                     {work.level}
                   </span>
                 </h3>

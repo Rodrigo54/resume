@@ -29,7 +29,7 @@ const ProfessionalExperience: React.FC = () => {
             return (
               <section key={`${item.locale}-${item.position}`} className="flex flex-col">
                 <div className="flex flex-col gap-tight">
-                  <h3 className="flex flex-row flex-nowrap items-center gap-item [font-family:var(--font-title)] text-[var(--text-color)] leading-tight font-medium text-base">
+                  <h3 className="flex flex-row flex-nowrap items-center gap-item [font-family:var(--font-title)] text-text leading-tight font-medium text-base">
                     <HomeWork width={12} height={12} /> {item.locale}
                   </h3>
                   <p className={infoRow}>

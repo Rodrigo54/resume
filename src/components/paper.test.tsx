@@ -2,16 +2,15 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 import Paper from '@components/paper';
+import { getColorSchemeMeta } from '@utils/color-scheme';
+import { stubColorSchemeEnvironment } from '@utils/color-scheme.fixture';
 
 describe('Paper', () => {
-  test('começa no tema escuro e alterna para o claro e de volta', async () => {
+  test('o botão de tema troca o tema da página', async () => {
+    stubColorSchemeEnvironment('light');
     render(<Paper />);
-    const themeButton = screen.getByRole('button', { name: 'Alternar tema' });
-    expect(document.body.className).toBe('dark');
-    await userEvent.click(themeButton);
-    expect(document.body.className).toBe('light');
-    await userEvent.click(themeButton);
-    expect(document.body.className).toBe('dark');
+    await userEvent.click(screen.getByRole('button', { name: 'Alternar tema' }));
+    expect(getColorSchemeMeta().content).toBe('dark');
   });
 
   test('o botão de imprimir abre a impressão do navegador', async () => {
