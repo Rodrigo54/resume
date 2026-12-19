@@ -41,7 +41,7 @@ espaçamento arbitrário (`gap-[…]`, `p-[…]`, `m-[…]`).
 
 ## Conteúdo
 
-- As descrições das experiências seguem o S.T.A.R. com tags, `<results>` primeiro, em até 4 linhas na página
+- As descrições das experiências seguem o S.T.A.R. com tags, `<results>` primeiro, em até 5 linhas na página
   impressa (veja o README). O teste `src/database.test.ts` valida as tags.
 - O texto tem que soar natural e não pode afirmar posse de sistema ou produto ("meu sistema"): o produto é da
   empresa. Autoria vale ("o sistema que criei").

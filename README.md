@@ -39,7 +39,7 @@ O CI (GitHub Actions) roda os testes e publica no Netlify: a `main` em <https://
 ## S.T.A.R. nas descrições
 
 As descrições das experiências em `src/database.json` seguem o S.T.A.R. (Situation, Task, Action, Results), em
-até 4 linhas na página impressa. Cada elemento é marcado no próprio texto com uma tag; a página remove as tags e
+até 5 linhas na página impressa. Cada elemento é marcado no próprio texto com uma tag; a página remove as tags e
 mostra o texto corrido:
 
 ```json
