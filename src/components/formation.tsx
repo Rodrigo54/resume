@@ -1,10 +1,9 @@
 import type { FunctionComponent } from 'preact';
 import Title from '@components/title';
-import Calendar from '~icons/fa6-regular/calendar-days';
 import University from '~icons/fa6-solid/building-columns';
 import UserGraduate from '~icons/fa6-solid/user-graduate';
 import { formation } from '../database.json';
-import DateFormat from '@components/date-format';
+import Period from '@components/period';
 
 const AcademicFormation: FunctionComponent = () => {
   return (
@@ -26,11 +25,7 @@ const AcademicFormation: FunctionComponent = () => {
                 <p className="flex flex-row flex-nowrap items-center gap-item [font-family:var(--font-body)] leading-tight font-normal text-base">
                   <University width={12} height={12} /> {work.locale}
                 </p>
-                <p className="flex flex-row flex-nowrap items-center gap-item [font-family:var(--font-body)] leading-tight font-normal text-base">
-                  <Calendar width={12} height={12} />
-                  <DateFormat date={work.duration.init} /> -
-                  <DateFormat date={work.duration.end} />
-                </p>
+                <Period init={work.duration.init} end={work.duration.end} />
               </section>
             );
           })}

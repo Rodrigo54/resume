@@ -10,6 +10,12 @@ describe('DateFormat', () => {
     expect(time.getAttribute('dateTime')).toBe('2024-03-01');
   });
 
+  test('na versão curta, exibe mês e ano em números e "Atualmente" sem data', () => {
+    render(<><DateFormat date="2024-03-01" variant="short" /><DateFormat variant="short" /></>);
+    expect(screen.getByText('03/2024').getAttribute('dateTime')).toBe('2024-03-01');
+    expect(screen.getByText('Atualmente')).toBeTruthy();
+  });
+
   test('sem data exibe "Até o momento"', () => {
     render(<DateFormat />);
     expect(screen.getByText('Até o momento')).toBeTruthy();

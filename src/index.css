@@ -46,10 +46,20 @@
   }
 }
 
-/* Duas colunas em telas largas e sempre na impressão, qualquer que seja a largura da folha */
+/* Duas colunas a partir de 1024px e sempre na impressão, qualquer que seja a largura da folha. Em tablets menores a
+   coluna lateral ficaria com ~200px */
 @custom-variant two-columns {
-  @media print, (width >= 48rem) {
+  @media print, (width >= 64rem) {
     @slot;
+  }
+}
+
+/* Bloco estreito demais para o período por extenso em uma linha. Na impressão, sempre por extenso */
+@custom-variant narrow-block {
+  @media screen {
+    @container (width < 30rem) {
+      @slot;
+    }
   }
 }
 
