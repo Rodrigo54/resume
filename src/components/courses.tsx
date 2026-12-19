@@ -1,8 +1,9 @@
+import type { FunctionComponent } from 'preact';
 import { courses } from "../database.json";
-import React from "react";
 import Title from "@components/title";
+import { DISPLAYED_COURSES } from "@utils/resume-limits";
 
-const Courses: React.FC = () => {
+const Courses: FunctionComponent = () => {
   function numberFormat(number: number) {
     const stringNumber = Intl.NumberFormat("pt-BR").format(number);
     return <span>{stringNumber} Horas/Aulas</span>;
@@ -11,39 +12,41 @@ const Courses: React.FC = () => {
   return (
     <section className="flex flex-col">
       <Title>Cursos</Title>
-      <section className="flex flex-col gap-[10px]">
+      <ul role="list" className="flex flex-col gap-stack">
         {courses
           .toSorted((a, b) => b.year.localeCompare(a.year))
+          .slice(0, DISPLAYED_COURSES)
           .map((course) => {
             return (
-              <a
-                key={course.name}
-                href={course.link}
-                title={course.name}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col text-[var(--text-color)] no-underline hover:text-[var(--color1-light)]"
-              >
-                <div className="flex flex-col gap-[3px]">
-                  <h3 className="flex flex-row flex-nowrap items-center gap-[10px] [font-family:var(--font-title)] leading-[1.2] font-normal text-base">
-                    {course.name}
-                  </h3>
-                  <p className="flex flex-row flex-nowrap items-center gap-[5px] leading-none font-extralight text-base [font-family:var(--font-body)]">
-                    {numberFormat(course.duration)}{" "}
-                    {course.online ? "(Online)" : "(Presencial)"}
-                  </p>
-                  <p className="flex flex-row flex-nowrap items-center gap-[5px] [font-family:var(--font-body)] leading-none font-light text-base text-left">
-                    <span>{course.locale}</span>
-                    {' - '}
-                    <span>
-                      Ano: <time>{course.year}</time>
-                    </span>
-                  </p>
-                </div>
-              </a>
+              <li key={course.name}>
+                <a
+                  href={course.link}
+                  title={course.name}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col text-text no-underline hover:text-accent"
+                >
+                  <div className="flex flex-col gap-tight">
+                    <h3 className="flex flex-row flex-nowrap items-center [font-family:var(--font-title)] leading-tight font-medium text-base">
+                      {course.name}
+                    </h3>
+                    <p className="flex flex-row flex-nowrap items-center gap-tight leading-tight font-normal text-base [font-family:var(--font-body)]">
+                      {numberFormat(course.duration)}{" "}
+                      {course.online ? "(Online)" : "(Presencial)"}
+                    </p>
+                    <p className="flex flex-row flex-nowrap items-center gap-tight [font-family:var(--font-body)] leading-tight font-normal text-base text-left">
+                      <span>{course.locale}</span>
+                      {' - '}
+                      <span>
+                        Ano: <time>{course.year}</time>
+                      </span>
+                    </p>
+                  </div>
+                </a>
+              </li>
             );
           })}
-      </section>
+      </ul>
     </section>
   );
 };

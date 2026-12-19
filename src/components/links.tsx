@@ -1,21 +1,27 @@
+import type { FunctionComponent } from 'preact';
 import { links } from "../database.json";
 import Title from "@components/title";
+import ExternalLink from "@components/external-link";
 
-const Links: React.FC = () => {
+// Exibe a URL sem protocolo e sem barra final: mais curta, cabe em uma linha na coluna lateral
+function formatLinkLabel(url: string): string {
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+}
+
+const Links: FunctionComponent = () => {
   return (
-    <section className="flex flex-col items-start gap-[5px]">
+    <section className="flex flex-col items-start">
       <Title>Links</Title>
-      {links.map((link) => (
-        <a
-          key={link}
-          href={`${link}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="[font-family:var(--font-body)] text-base font-medium leading-[1.2] break-keep text-[var(--text-color)] no-underline hover:text-[var(--color1-light)]"
-        >
-          <p>{link}</p>
-        </a>
-      ))}
+      <ul role="list" className="flex flex-col items-start gap-tight">
+        {links.map((link) => (
+          <li
+            key={link}
+            className="[font-family:var(--font-body)] text-base font-normal leading-tight [overflow-wrap:anywhere]"
+          >
+            <ExternalLink href={link}>{formatLinkLabel(link)}</ExternalLink>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 };

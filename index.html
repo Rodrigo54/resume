@@ -4,11 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/src/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Resume - Rodrigo Alves Mesquita</title>
-    <meta name="description" content="Curriculum of Rodrigo Alves Mesquita">
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Antes da primeira pintura, para não piscar o tema errado. Mesma chave de src/utils/color-scheme.ts
+      try {
+        document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+      } catch {
+        // Sem acesso ao localStorage, a página segue o sistema
+      }
+    </script>
+    <link rel="stylesheet" href="/src/index.css" />
+    <title>Currículo - Rodrigo Alves Mesquita</title>
+    <meta name="description" content="Currículo de Rodrigo Alves Mesquita, desenvolvedor fullstack" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--resume--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

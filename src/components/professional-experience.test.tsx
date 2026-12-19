@@ -1,10 +1,11 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/preact';
 import { addYears, parse } from 'date-fns';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import ProfessionalExperience from '@components/professional-experience';
 import { jobs } from '../database.json';
+import { DISPLAYED_JOBS } from '@utils/resume-limits';
+import { parseStarDescription } from '@utils/star-description';
 
-const DISPLAYED_JOBS = 3;
 const YEARS_IN_CURRENT_JOB = 5;
 
 function getJobSections(): HTMLElement[] {
@@ -28,9 +29,11 @@ describe('ProfessionalExperience', () => {
     expect(displayedLocales).toEqual(expectedLocales);
   });
 
-  test('informa quantas experiências ficaram de fora', () => {
+  test('exibe a descrição como texto corrido, sem as tags S.T.A.R.', () => {
     render(<ProfessionalExperience />);
-    expect(screen.getByText(`E mais outras ${jobs.length - DISPLAYED_JOBS} experiências profissionais.`)).toBeTruthy();
+    const [job] = jobs.toSorted((a, b) => b.duration.init.localeCompare(a.duration.init));
+    const description = screen.getByText(parseStarDescription(job.description));
+    expect(description.textContent).not.toMatch(/<\/?\w+>/);
   });
 
   test('calcula a duração do emprego atual até a data de hoje', () => {

@@ -1,8 +1,11 @@
 import { chromium, type Browser, type Page } from 'playwright';
 import { build, preview, type PreviewServer } from 'vite';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readSecurityHeaders } from './security-headers.ts';
 
 export const PROJECT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
+const BUILD_DIR = join(PROJECT_ROOT, 'dist');
 
 // Mesmas opções no script de PDF e no teste A4: o teste valida exatamente o arquivo entregue
 export const PDF_OPTIONS = {
@@ -14,9 +17,8 @@ export const PDF_OPTIONS = {
 // Na impressão o viewport não define a largura da folha (o @page define), mas fixá-lo evita variação
 export const PRINT_PAGE_OPTIONS = { width: 1440, height: 900, deviceScaleFactor: 1 };
 
-// O snapshot do README e o PDF usam o tema claro (o padrão do app é o escuro)
-const RESUME_THEME = 'light';
-const THEME_STORAGE_KEY = 'theme';
+// O snapshot do README usa o tema claro; sem escolha salva, a página segue a preferência do sistema
+const DEFAULT_COLOR_SCHEME = 'light';
 const REQUIRED_FONT_FAMILIES = ['Noto Sans', 'Roboto Slab'];
 
 export interface ResumeServer {
@@ -28,6 +30,7 @@ export interface PageOptions {
   width: number;
   height: number;
   deviceScaleFactor: number;
+  colorScheme?: 'light' | 'dark';
 }
 
 export interface ResumePage {
@@ -37,7 +40,8 @@ export interface ResumePage {
 
 export async function startResumeServer(): Promise<ResumeServer> {
   await build({ root: PROJECT_ROOT, logLevel: 'warn' });
-  const server = await preview({ root: PROJECT_ROOT, logLevel: 'warn', preview: { port: 0 } });
+  const headers = await readSecurityHeaders(BUILD_DIR);
+  const server = await preview({ root: PROJECT_ROOT, logLevel: 'warn', preview: { port: 0, headers } });
   return { url: getServerUrl(server), close: () => server.close() };
 }
 
@@ -52,7 +56,7 @@ function getServerUrl(server: PreviewServer): string {
 export async function openResumePage(url: string, options: PageOptions): Promise<ResumePage> {
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
-    const page = await createThemedPage(browser, options);
+    const page = await createPage(browser, options);
     await page.goto(url, { waitUntil: 'networkidle' });
     await assertFontsLoaded(page);
     return { page, close: () => browser.close() };
@@ -62,13 +66,9 @@ export async function openResumePage(url: string, options: PageOptions): Promise
   }
 }
 
-async function createThemedPage(browser: Browser, options: PageOptions): Promise<Page> {
-  const { width, height, deviceScaleFactor } = options;
-  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor });
-  await context.addInitScript(
-    ([key, theme]) => localStorage.setItem(key, theme),
-    [THEME_STORAGE_KEY, RESUME_THEME],
-  );
+async function createPage(browser: Browser, options: PageOptions): Promise<Page> {
+  const { width, height, deviceScaleFactor, colorScheme = DEFAULT_COLOR_SCHEME } = options;
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor, colorScheme });
   return context.newPage();
 }
 

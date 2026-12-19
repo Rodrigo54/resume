@@ -1,17 +1,16 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/preact';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 import Paper from '@components/paper';
+import { getColorSchemeMeta } from '@utils/color-scheme';
+import { stubColorSchemeEnvironment } from '@utils/color-scheme.fixture';
 
 describe('Paper', () => {
-  test('começa no tema escuro e alterna para o claro e de volta', async () => {
+  test('o botão de tema troca o tema da página', async () => {
+    stubColorSchemeEnvironment('light');
     render(<Paper />);
-    const themeButton = screen.getByRole('button', { name: 'Alternar tema' });
-    expect(document.body.className).toBe('dark');
-    await userEvent.click(themeButton);
-    expect(document.body.className).toBe('light');
-    await userEvent.click(themeButton);
-    expect(document.body.className).toBe('dark');
+    await userEvent.click(screen.getByRole('button', { name: 'Alternar tema' }));
+    expect(getColorSchemeMeta().content).toBe('dark');
   });
 
   test('o botão de imprimir abre a impressão do navegador', async () => {
@@ -21,10 +20,11 @@ describe('Paper', () => {
     expect(print).toHaveBeenCalledOnce();
   });
 
-  test('o botão do GitHub abre o repositório em nova aba', async () => {
-    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+  test('o link do GitHub abre o repositório em nova aba', () => {
     render(<Paper />);
-    await userEvent.click(screen.getByRole('button', { name: 'Ver código no GitHub' }));
-    expect(open).toHaveBeenCalledWith('https://github.com/Rodrigo54/resume', '_blank', 'noopener noreferrer');
+    const link = screen.getByRole('link', { name: 'Ver código no GitHub' });
+    expect(link.getAttribute('href')).toBe('https://github.com/Rodrigo54/resume');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer');
   });
 });
