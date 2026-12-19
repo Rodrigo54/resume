@@ -1,4 +1,4 @@
-import { links } from "database.json";
+import { links } from "../database.json";
 import Title from "@components/title";
 
 const Links: React.FC = () => {

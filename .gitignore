@@ -25,3 +25,6 @@ dist-ssr
 
 # typescript
 tsconfig.tsbuildinfo
+
+# PDF gerado por bun run pdf
+resume.pdf

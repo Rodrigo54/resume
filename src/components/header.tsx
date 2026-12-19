@@ -1,4 +1,4 @@
-import { fullName, resume } from 'database.json';
+import { fullName, resume } from '../database.json';
 
 const HeaderResume: React.FC = () => {
   return (

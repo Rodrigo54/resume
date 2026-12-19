@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+env:
+  # O netlify deploy faz build por padrão; o deploy usa sempre --no-build com o build daqui.
+  NETLIFY_CLI: netlify-cli@27.31.0
+  PUBLIC_DIR: dist
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    # Um push novo cancela a verificação anterior da mesma branch.
+    concurrency:
+      group: verify-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      # O teste A4 usa o Chrome que já vem no ubuntu-latest.
+      - run: bun run test
+      - run: bun run build
+      # O deploy publica exatamente o build que passou nos testes.
+      - if: github.event_name == 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: public
+          path: ${{ env.PUBLIC_DIR }}
+          retention-days: 1
+
+  deploy:
+    needs: verify
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # Registra cada deploy em /deployments do GitHub, com o link do site publicado.
+    environment:
+      name: ${{ github.ref_name == 'main' && 'production' || 'develop' }}
+      url: ${{ github.ref_name == 'main' && 'https://resume.rodrigoalves.dev' || 'https://develop--rodrigo-resume.netlify.app' }}
+    # Deploy não é cancelado no meio: o próximo espera este terminar.
+    concurrency:
+      group: deploy-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+    steps:
+      # O checkout traz o netlify.toml, que o CLI lê no deploy.
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Baixar o build verificado
+        uses: actions/download-artifact@v8
+        with:
+          name: public
+          path: ${{ env.PUBLIC_DIR }}
+      - if: github.ref == 'refs/heads/main'
+        run: bunx $NETLIFY_CLI deploy --no-build --dir "$PUBLIC_DIR" --prod --message "main $GITHUB_SHA"
+      - if: github.ref == 'refs/heads/develop'
+        run: bunx $NETLIFY_CLI deploy --no-build --dir "$PUBLIC_DIR" --alias develop --message "develop $GITHUB_SHA"
