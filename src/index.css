@@ -8,6 +8,22 @@
   --color-primary-contrast: var(--color1-contrast);
   --color-text: var(--text-color);
   --color-paper: var(--paper-background);
+
+  /* Escala de espaçamento: grade de 4px em rem, nomeada pelo grau de parentesco entre os elementos
+     (proximidade, Gestalt), em qualquer eixo. Quanto mais próximos, menor o token. A escala numérica
+     do Tailwind fica desligada para que só esses valores sejam usados. */
+  --spacing: initial;
+  --spacing-tight: 0.25rem;  /* partes de uma mesma unidade: as linhas do cabeçalho de um item */
+  --spacing-item: 0.5rem;    /* rótulo e seu conteúdo: ícone e texto, título e corpo */
+  --spacing-stack: 0.75rem;  /* itens de uma lista curta: os cursos */
+  --spacing-group: 1rem;     /* entradas de uma seção: as experiências */
+  --spacing-section: 1.5rem; /* seções entre si e a calha entre as colunas */
+  --spacing-page: 2.5rem;    /* moldura do papel na tela */
+
+  /* Entrelinha: 1.5 em texto corrido (WCAG 1.4.8). Nas linhas curtas, 1.25 + o gap tight (0.25rem) dá o mesmo
+     passo de 1.5rem do texto corrido: a coluna inteira anda no mesmo ritmo vertical */
+  --leading-body: 1.5;
+  --leading-tight: 1.25;
 }
 
 /* ─── CSS custom properties (light/dark themes) ────────────── */
@@ -30,6 +46,8 @@
 
   --font-title: 'Roboto Slab', serif;
   --font-body: 'Noto Sans', sans-serif;
+  /* Altura-x da Noto Sans (sxHeight 536 / 1000 da tabela OS/2): qualquer família assume o mesmo tamanho aparente */
+  --font-x-height: 0.536;
 }
 
 body.dark {
@@ -140,6 +158,7 @@ body.light {
       'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-size-adjust: var(--font-x-height);
   }
 
   #root {
@@ -197,8 +216,10 @@ body.light {
     text-shadow: none !important;
   }
 
+  /* 11.85pt dá altura-x ~1,6x o tamanho crítico de leitura (Legge & Bigelow, 2011) e, com a margem de 10mm,
+     preenche a A4 sem lacunas (o teste A4 limita a folga de cada coluna) */
   :root {
-    font-size: 11pt;
+    font-size: 11.85pt;
   }
 
   html, body {

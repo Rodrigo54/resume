@@ -4,12 +4,11 @@ import Contact from '@components/contact';
 import { address, email, phone } from '../database.json';
 
 describe('Contact', () => {
-  test('exibe o endereço completo', () => {
+  test('exibe só cidade, estado e país, sem o endereço residencial', () => {
     const { container } = render(<Contact />);
-    const text = container.querySelector('address')!.textContent;
-    for (const part of Object.values(address)) {
-      expect(text).toContain(part);
-    }
+    expect(container.querySelector('address')!.textContent).toBe(
+      `${address.city} - ${address.state}, ${address.country}`,
+    );
   });
 
   test('telefone e e-mail são links clicáveis', () => {

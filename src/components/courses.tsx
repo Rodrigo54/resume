@@ -1,6 +1,7 @@
 import { courses } from "../database.json";
 import React from "react";
 import Title from "@components/title";
+import { DISPLAYED_COURSES } from "@utils/resume-limits";
 
 const Courses: React.FC = () => {
   function numberFormat(number: number) {
@@ -11,9 +12,10 @@ const Courses: React.FC = () => {
   return (
     <section className="flex flex-col">
       <Title>Cursos</Title>
-      <section className="flex flex-col gap-[10px]">
+      <section className="flex flex-col gap-stack">
         {courses
           .toSorted((a, b) => b.year.localeCompare(a.year))
+          .slice(0, DISPLAYED_COURSES)
           .map((course) => {
             return (
               <a
@@ -24,15 +26,15 @@ const Courses: React.FC = () => {
                 rel="noopener noreferrer"
                 className="flex flex-col text-[var(--text-color)] no-underline hover:text-[var(--color1-light)]"
               >
-                <div className="flex flex-col gap-[3px]">
-                  <h3 className="flex flex-row flex-nowrap items-center gap-[10px] [font-family:var(--font-title)] leading-[1.2] font-normal text-base">
+                <div className="flex flex-col gap-tight">
+                  <h3 className="flex flex-row flex-nowrap items-center [font-family:var(--font-title)] leading-tight font-medium text-base">
                     {course.name}
                   </h3>
-                  <p className="flex flex-row flex-nowrap items-center gap-[5px] leading-none font-extralight text-base [font-family:var(--font-body)]">
+                  <p className="flex flex-row flex-nowrap items-center gap-tight leading-tight font-normal text-base [font-family:var(--font-body)]">
                     {numberFormat(course.duration)}{" "}
                     {course.online ? "(Online)" : "(Presencial)"}
                   </p>
-                  <p className="flex flex-row flex-nowrap items-center gap-[5px] [font-family:var(--font-body)] leading-none font-light text-base text-left">
+                  <p className="flex flex-row flex-nowrap items-center gap-tight [font-family:var(--font-body)] leading-tight font-normal text-base text-left">
                     <span>{course.locale}</span>
                     {' - '}
                     <span>
