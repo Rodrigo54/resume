@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FunctionComponent } from 'preact';
 import OpenInNew from '~icons/ic/round-open-in-new';
 
 interface ExternalLinkProps {
@@ -7,7 +7,7 @@ interface ExternalLinkProps {
 
 // Em repouso parece texto comum; no hover/foco revela que é link. O ícone ocupa espaço sempre (só a opacidade muda)
 // para o texto não deslocar quando ele aparece
-const ExternalLink: React.FC<React.PropsWithChildren<ExternalLinkProps>> = ({ href, children }) => (
+const ExternalLink: FunctionComponent<ExternalLinkProps> = ({ href, children }) => (
   <a
     href={href}
     target="_blank"

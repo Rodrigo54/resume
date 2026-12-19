@@ -1,3 +1,4 @@
+import type { FunctionComponent } from 'preact';
 import { links } from "../database.json";
 import Title from "@components/title";
 import ExternalLink from "@components/external-link";
@@ -7,7 +8,7 @@ function formatLinkLabel(url: string): string {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
-const Links: React.FC = () => {
+const Links: FunctionComponent = () => {
   return (
     <section className="flex flex-col items-start">
       <Title>Links</Title>

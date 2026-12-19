@@ -1,12 +1,12 @@
+import type { FunctionComponent } from 'preact';
 import Title from '@components/title';
 import Calendar from '~icons/fa6-regular/calendar-days';
 import University from '~icons/fa6-solid/building-columns';
 import UserGraduate from '~icons/fa6-solid/user-graduate';
 import { formation } from '../database.json';
 import DateFormat from '@components/date-format';
-import React from 'react';
 
-const AcademicFormation: React.FC = () => {
+const AcademicFormation: FunctionComponent = () => {
   return (
     <section className="[font-family:var(--font-body)] flex flex-col">
       <Title>Formação Acadêmica</Title>

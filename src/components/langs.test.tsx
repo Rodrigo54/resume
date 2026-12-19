@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/preact';
 import { describe, expect, test } from 'vitest';
 import Languages from '@components/langs';
 import { languages } from '../database.json';

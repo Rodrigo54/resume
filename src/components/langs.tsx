@@ -1,7 +1,8 @@
+import type { FunctionComponent } from 'preact';
 import { languages } from "../database.json";
 import Title from "@components/title";
 
-const Languages: React.FC = () => {
+const Languages: FunctionComponent = () => {
   return (
     <section className="[font-family:var(--font-body)]">
       <Title>Idiomas</Title>

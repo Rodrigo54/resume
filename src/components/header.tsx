@@ -1,11 +1,14 @@
+import type { FunctionComponent } from 'preact';
 import { fullName, resume } from '../database.json';
 
-const HeaderResume: React.FC = () => {
+const HeaderResume: FunctionComponent = () => {
   return (
     <header className="flex flex-row flex-nowrap items-center gap-group">
       <img
-        src="https://avatars.githubusercontent.com/u/8932920?v=4"
-        alt="Avatar"
+        src="/avatar.webp"
+        alt={`Foto de ${fullName}`}
+        width={96}
+        height={96}
         className="w-[96px] h-[96px] shrink-0 rounded-full"
       />
       <div>
