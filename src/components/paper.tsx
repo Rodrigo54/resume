@@ -27,11 +27,11 @@ const Paper: FunctionComponent = () => {
         <div className="two-columns:col-start-2 two-columns:row-start-1">
           <Contact />
         </div>
-        <article className="flex flex-col gap-section two-columns:col-start-1 two-columns:row-start-3">
+        <article className="grid grid-cols-[minmax(0,1fr)] content-start print:content-evenly gap-section two-columns:col-start-1 two-columns:row-start-3">
           <ProfessionalExperience />
           <AcademicFormation />
         </article>
-        <aside className="flex flex-col gap-section two-columns:col-start-2 two-columns:row-start-2 two-columns:row-span-3">
+        <aside className="grid grid-cols-[minmax(0,1fr)] content-start print:content-between gap-section two-columns:col-start-2 two-columns:row-start-2 two-columns:row-span-3">
           <Skills />
           <Courses />
           <Languages />
