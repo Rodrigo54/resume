@@ -1,8 +1,11 @@
 import { chromium, type Browser, type Page } from 'playwright';
 import { build, preview, type PreviewServer } from 'vite';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readSecurityHeaders } from './security-headers.ts';
 
 export const PROJECT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
+const BUILD_DIR = join(PROJECT_ROOT, 'dist');
 
 // Mesmas opções no script de PDF e no teste A4: o teste valida exatamente o arquivo entregue
 export const PDF_OPTIONS = {
@@ -37,7 +40,8 @@ export interface ResumePage {
 
 export async function startResumeServer(): Promise<ResumeServer> {
   await build({ root: PROJECT_ROOT, logLevel: 'warn' });
-  const server = await preview({ root: PROJECT_ROOT, logLevel: 'warn', preview: { port: 0 } });
+  const headers = await readSecurityHeaders(BUILD_DIR);
+  const server = await preview({ root: PROJECT_ROOT, logLevel: 'warn', preview: { port: 0, headers } });
   return { url: getServerUrl(server), close: () => server.close() };
 }
 
