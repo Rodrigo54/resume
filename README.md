@@ -11,7 +11,8 @@ Um bom currículo não é aquele que tem mais informações, mas sim aquele que 
 
 ## 🛠️ Construído com
 
-- [React](https://react.dev/) - Biblioteca JavaScript para criar interfaces de usuário
+- [Preact](https://preactjs.com/) - Alternativa leve ao React, com a mesma forma de escrever componentes. Eles viram HTML no
+  build, e só a barra de botões roda no navegador
 
 - [Tailwind CSS](https://tailwindcss.com/) - Framework CSS utilitário para estilizar os componentes
 

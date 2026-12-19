@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/preact';
 import { addYears, parse } from 'date-fns';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import ProfessionalExperience from '@components/professional-experience';

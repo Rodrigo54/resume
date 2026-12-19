@@ -1,3 +1,4 @@
+import type { FunctionComponent } from 'preact';
 import { courses, jobs, links } from '../database.json';
 import ExternalLink from '@components/external-link';
 import { DISPLAYED_COURSES, DISPLAYED_JOBS } from '@utils/resume-limits';
@@ -27,7 +28,7 @@ function getHiddenItemsLabel(): string {
     .join(' e ');
 }
 
-const MoreOnLinkedin: React.FC = () => {
+const MoreOnLinkedin: FunctionComponent = () => {
   const hiddenItemsLabel = getHiddenItemsLabel();
   if (!hiddenItemsLabel) {
     return null;

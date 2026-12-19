@@ -1,9 +1,9 @@
+import type { FunctionComponent } from 'preact';
 import { courses } from "../database.json";
-import React from "react";
 import Title from "@components/title";
 import { DISPLAYED_COURSES } from "@utils/resume-limits";
 
-const Courses: React.FC = () => {
+const Courses: FunctionComponent = () => {
   function numberFormat(number: number) {
     const stringNumber = Intl.NumberFormat("pt-BR").format(number);
     return <span>{stringNumber} Horas/Aulas</span>;

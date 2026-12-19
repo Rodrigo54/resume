@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/preact';
 import { describe, expect, test } from 'vitest';
 import Contact from '@components/contact';
 import { address, email, phone } from '../database.json';

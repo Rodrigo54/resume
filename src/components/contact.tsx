@@ -1,6 +1,7 @@
+import type { FunctionComponent } from 'preact';
 import { address, email, phone } from '../database.json';
 
-const Contact: React.FC = () => {
+const Contact: FunctionComponent = () => {
   return (
     <div className="flex flex-col gap-tight">
       <address className="[font-family:var(--font-body)] text-base leading-tight">

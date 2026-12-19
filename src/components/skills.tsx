@@ -1,8 +1,9 @@
+import type { FunctionComponent } from 'preact';
 import { skills } from "../database.json";
-import { capitalize } from "lodash";
+import { capitalize } from '@utils/capitalize';
 import Title from '@components/title';
 
-const Skills: React.FC = () => {
+const Skills: FunctionComponent = () => {
   return (
     <section className="[font-family:var(--font-body)] flex flex-col">
       <Title>Habilidades</Title>
