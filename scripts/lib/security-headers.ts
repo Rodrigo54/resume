@@ -24,6 +24,8 @@ function createContentSecurityPolicy(html: string): string {
     "style-src-attr 'unsafe-inline'",
     "img-src 'self'",
     "font-src 'self'",
+    // A página não busca nada; é para o Lighthouse, que lê o robots.txt de dentro dela
+    "connect-src 'self'",
     "base-uri 'none'",
     "form-action 'none'",
     "frame-ancestors 'none'",
