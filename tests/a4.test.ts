@@ -33,8 +33,10 @@ async function applyIosPrintRules(page: Page): Promise<void> {
       .flatMap((sheet) => [...sheet.cssRules])
       .filter((rule) => rule instanceof CSSSupportsRule && rule.conditionText.includes('-webkit-touch-callout'))
       .flatMap((rule) => [...(rule as CSSSupportsRule).cssRules].map((innerRule) => innerRule.cssText));
-    const style = document.head.appendChild(document.createElement('style'));
-    style.textContent = [...iosRules, `@page { size: ${width}px ${height}px; margin: 0; }`].join('\n');
+    // A CSP da página bloqueia um <style> novo, mas não uma folha criada por script
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync([...iosRules, `@page { size: ${width}px ${height}px; margin: 0; }`].join('\n'));
+    document.adoptedStyleSheets.push(sheet);
     return iosRules.length > 0;
   }, IOS_PAGE_OPTIONS);
   expect(hasIosRules, 'o build não tem as regras de impressão do iOS').toBe(true);
