@@ -100,3 +100,22 @@ test('a impressão mostra o período por extenso mesmo a partir do celular', asy
     }
   });
 });
+
+test.each([PHONE_WIDTH, SMALL_TABLET_WIDTH])(
+  'com %ipx de largura, o nome fica ao lado do avatar e o resumo na linha de baixo',
+  async (width) => {
+    await withPageWidth(width, async (page) => {
+      const { avatar, name, summary } = await page.evaluate(() => {
+        const readBox = (selector: string) => {
+          const { left, right, top, bottom } = document.querySelector(selector)!.getBoundingClientRect();
+          return { left, right, top, bottom };
+        };
+        return { avatar: readBox('header img'), name: readBox('header h1'), summary: readBox('header p') };
+      });
+      expect(name.left).toBeGreaterThan(avatar.right);
+      expect(name.top).toBeLessThan(avatar.bottom);
+      expect(summary.top).toBeGreaterThanOrEqual(Math.max(avatar.bottom, name.bottom));
+      expect(summary.left).toBe(avatar.left);
+    });
+  },
+);
