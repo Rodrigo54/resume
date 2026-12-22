@@ -1,12 +1,11 @@
 import type { FunctionComponent } from 'preact';
-import OpenInNew from '~icons/ic/round-open-in-new';
+import ExternalLinkIcon from '@components/external-link-icon';
 
 interface ExternalLinkProps {
   href: string;
 }
 
-// Em repouso parece texto comum; no hover/foco revela que é link. O ícone ocupa espaço sempre (só a opacidade muda)
-// para o texto não deslocar quando ele aparece
+// Em repouso parece texto comum; no hover/foco revela que é link
 const ExternalLink: FunctionComponent<ExternalLinkProps> = ({ href, children }) => (
   <a
     href={href}
@@ -15,12 +14,7 @@ const ExternalLink: FunctionComponent<ExternalLinkProps> = ({ href, children }) 
     className="group text-inherit no-underline decoration-dashed underline-offset-2 hover:text-accent hover:underline focus-visible:text-accent focus-visible:underline"
   >
     {children}
-    <OpenInNew
-      aria-hidden="true"
-      width="0.9em"
-      height="0.9em"
-      className="ml-tight opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 print:hidden"
-    />
+    <ExternalLinkIcon />
   </a>
 );
 

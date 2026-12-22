@@ -1,6 +1,7 @@
 import type { FunctionComponent } from 'preact';
 import { courses } from "../database.json";
 import Title from "@components/title";
+import ExternalLinkIcon from "@components/external-link-icon";
 import { DISPLAYED_COURSES } from "@utils/resume-limits";
 
 const Courses: FunctionComponent = () => {
@@ -24,11 +25,12 @@ const Courses: FunctionComponent = () => {
                   title={course.name}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col no-underline"
+                  className="group flex flex-col text-text no-underline hover:text-accent focus-visible:text-accent"
                 >
                   <div className="flex flex-col gap-tight">
-                    <h3 className="flex flex-row flex-nowrap items-center [font-family:var(--font-title)] text-accent leading-tight font-medium text-base decoration-dashed underline-offset-2 group-hover:underline group-focus-visible:underline">
+                    <h3 className="[font-family:var(--font-title)] leading-tight font-medium text-base decoration-dashed underline-offset-2 group-hover:underline group-focus-visible:underline">
                       {course.name}
+                      <ExternalLinkIcon />
                     </h3>
                     <p className="flex flex-row flex-nowrap items-center gap-tight text-text-soft leading-tight font-normal text-base [font-family:var(--font-body)]">
                       {numberFormat(course.duration)}{" "}
