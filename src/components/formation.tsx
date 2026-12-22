@@ -15,10 +15,10 @@ const AcademicFormation: FunctionComponent = () => {
           .map((work) => {
             return (
               <section key={work.name} className="flex flex-col gap-tight">
-                <h3 className="flex flex-row flex-nowrap items-center gap-item [font-family:var(--font-title)] text-accent leading-tight font-medium text-base">
+                <h3 className="flex flex-row flex-nowrap items-center gap-item [font-family:var(--font-title)] leading-tight font-medium text-base">
                   <UserGraduate width={12} height={12} />
                   <span>{work.name}</span>
-                  <span className="text-[0.9rem] rounded-[5px] bg-tag px-item py-tight">
+                  <span className="text-[0.9rem] rounded-[5px] text-accent bg-tag px-item py-tight">
                     {work.level}
                   </span>
                 </h3>
