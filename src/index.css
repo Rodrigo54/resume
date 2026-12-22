@@ -10,6 +10,8 @@
   --color-tag: light-dark(#dbe5f1, #253a55);
   --color-text: light-dark(#0a0a0a, #e6e6e6);
   --color-paper: light-dark(#fff, #262626);
+  /* Dados secundários (cargo, local, período). Só tem contraste garantido sobre o papel, não no degradê do fundo */
+  --color-text-soft: color-mix(in srgb, var(--color-text) 65%, var(--color-paper) 35%);
   --color-paper-edge: light-dark(#8ea9cc, #4f4f4f);
   --color-paper-shadow: light-dark(rgb(31 73 125 / 0.45), rgb(0 0 0 / 0.6));
   --color-backdrop-start: light-dark(#d6e6f9, #4a4a4a);
