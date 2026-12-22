@@ -24,17 +24,17 @@ const Courses: FunctionComponent = () => {
                   title={course.name}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex flex-col text-text no-underline hover:text-accent"
+                  className="group flex flex-col no-underline"
                 >
                   <div className="flex flex-col gap-tight">
-                    <h3 className="flex flex-row flex-nowrap items-center [font-family:var(--font-title)] leading-tight font-medium text-base">
+                    <h3 className="flex flex-row flex-nowrap items-center [font-family:var(--font-title)] text-accent leading-tight font-medium text-base decoration-dashed underline-offset-2 group-hover:underline group-focus-visible:underline">
                       {course.name}
                     </h3>
-                    <p className="flex flex-row flex-nowrap items-center gap-tight leading-tight font-normal text-base [font-family:var(--font-body)]">
+                    <p className="flex flex-row flex-nowrap items-center gap-tight text-text-soft leading-tight font-normal text-base [font-family:var(--font-body)]">
                       {numberFormat(course.duration)}{" "}
                       {course.online ? "(Online)" : "(Presencial)"}
                     </p>
-                    <p className="flex flex-row flex-nowrap items-center gap-tight [font-family:var(--font-body)] leading-tight font-normal text-base text-left">
+                    <p className="flex flex-row flex-nowrap items-center gap-tight [font-family:var(--font-body)] text-text-soft leading-tight font-normal text-base text-left">
                       <span>{course.locale}</span>
                       {' - '}
                       <span>

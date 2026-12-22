@@ -5,9 +5,11 @@ import { openResumePage, PRINT_PAGE_OPTIONS, type PageOptions } from '../scripts
 const MIN_TEXT_CONTRAST = 4.5;
 // Títulos grandes em negrito, ícones e contornos (WCAG 1.4.3 e 1.4.11)
 const MIN_LARGE_CONTRAST = 3;
+const MAX_RGB_CHANNEL = 255;
 
 const CONTRAST_PAIRS = [
   { foreground: 'text', background: 'paper', minimum: MIN_TEXT_CONTRAST },
+  { foreground: 'text-soft', background: 'paper', minimum: MIN_TEXT_CONTRAST },
   { foreground: 'accent', background: 'paper', minimum: MIN_TEXT_CONTRAST },
   { foreground: 'accent', background: 'tag', minimum: MIN_TEXT_CONTRAST },
   { foreground: 'on-accent', background: 'accent', minimum: MIN_LARGE_CONTRAST },
@@ -42,13 +44,21 @@ function resolveColor(page: Page, token: string): Promise<string> {
   }, token);
 }
 
-function getLuminance(color: string): number {
-  const channels = color.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
-  if (!channels) {
-    throw new Error(`Cor fora do formato rgb() opaco: ${color}`);
+// O navegador devolve o color-mix() como color(srgb …), com canais de 0 a 1, e as demais cores como rgb(), de 0 a 255
+function parseSrgbChannels(color: string): number[] {
+  const rgb = color.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
+  if (rgb) {
+    return rgb.slice(1).map((channel) => Number(channel) / MAX_RGB_CHANNEL);
   }
-  const [red, green, blue] = channels.slice(1).map((channel) => {
-    const value = Number(channel) / 255;
+  const srgb = color.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)\)$/);
+  if (srgb) {
+    return srgb.slice(1).map(Number);
+  }
+  throw new Error(`Cor fora dos formatos rgb() e color(srgb) opacos: ${color}`);
+}
+
+function getLuminance(color: string): number {
+  const [red, green, blue] = parseSrgbChannels(color).map((value) => {
     return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;

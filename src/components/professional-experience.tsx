@@ -20,10 +20,10 @@ const ProfessionalExperience: FunctionComponent = () => {
             return (
               <section key={`${item.locale}-${item.position}`} className="flex flex-col">
                 <div className="flex flex-col gap-tight">
-                  <h3 className="flex flex-row flex-nowrap items-center gap-item [font-family:var(--font-title)] text-text leading-tight font-medium text-base">
+                  <h3 className="flex flex-row flex-nowrap items-center gap-item [font-family:var(--font-title)] text-accent leading-tight font-medium text-base">
                     <HomeWork width={12} height={12} /> {item.locale}
                   </h3>
-                  <p className="flex flex-row flex-nowrap items-center gap-item [font-family:var(--font-body)] leading-tight font-normal text-base">
+                  <p className="flex flex-row flex-nowrap items-center gap-item [font-family:var(--font-body)] text-text-soft leading-tight font-normal text-base">
                     <Work width={12} height={12} /> {item.position}
                   </p>
                   <Period init={item.duration.init} end={item.duration.end} hasElapsedTime />

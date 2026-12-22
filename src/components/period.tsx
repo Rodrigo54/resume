@@ -9,7 +9,7 @@ interface PeriodProps {
   hasElapsedTime?: boolean;
 }
 
-const periodRow = "flex-row flex-nowrap items-center gap-item [font-family:var(--font-body)] leading-tight font-normal text-base";
+const periodRow = "flex-row flex-nowrap items-center gap-item [font-family:var(--font-body)] text-text-soft leading-tight font-normal text-base";
 
 // As duas versões vão no HTML, e o CSS mostra a que cabe em uma linha na largura do bloco
 const Period: FunctionComponent<PeriodProps> = ({ init, end, hasElapsedTime = false }) => (
